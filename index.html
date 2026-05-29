@@ -706,7 +706,7 @@ body::before {
         let setHzForUIDisplay = currentSetHz.toString(); 
 
         if (valueHzSetFromDevice !== undefined && !isNaN(parseFloat(valueHzSetFromDevice))) {
-          const deviceConfirmedHz = (parseFloat(valueHzSetFromDevice) / 20).toFixed(0);
+          const deviceConfirmedHz = (parseFloat(valueHzSetFromDevice) / 18.18).toFixed(0);
           if (parseFloat(deviceConfirmedHz) !== currentSetHz) {
              currentSetHz = parseFloat(deviceConfirmedHz);
              localStorage.setItem('savedFrequency', currentSetHz); 
@@ -785,7 +785,7 @@ body::before {
         setTimeout(() => { this.style.transform = "scale(1)"; }, 150);
 
         if (actions?.[0]?.action) { 
-          eraWidget.triggerAction(actions[0].action, null, { value: (numericValue * 20) }); 
+          eraWidget.triggerAction(actions[0].action, null, { value: (numericValue * 18.18) }); 
         } else {
           console.warn("Không tìm thấy action [0] (SET FREQUENCY) để gửi tần số.");
         }
